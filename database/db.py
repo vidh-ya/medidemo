@@ -6,8 +6,10 @@ All doctors, fees, timings, and contact details are purely fictional for a colle
 
 import json
 import os
+import secrets
 import sqlite3
 from datetime import datetime, timezone
+from werkzeug.security import generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mediguide.db")
@@ -113,6 +115,43 @@ def _create_tables(conn):
             message TEXT NOT NULL,
             created_at TEXT NOT NULL
         );
+
+        CREATE TABLE IF NOT EXISTS admins (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL UNIQUE,
+            full_name TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
+            password_hash TEXT NOT NULL,
+            role TEXT NOT NULL DEFAULT 'Administrator',
+            created_at TEXT NOT NULL,
+            last_login_at TEXT
+        );
+
+        CREATE TABLE IF NOT EXISTS appointments (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            appointment_code TEXT NOT NULL UNIQUE,
+            department_id INTEGER NOT NULL,
+            department_name TEXT NOT NULL,
+            doctor_id INTEGER NOT NULL,
+            doctor_name TEXT NOT NULL,
+            appointment_date TEXT NOT NULL,
+            time_slot TEXT NOT NULL,
+            patient_name TEXT NOT NULL,
+            mobile_number TEXT NOT NULL,
+            email TEXT NOT NULL,
+            reason TEXT NOT NULL,
+            consultation_fee INTEGER NOT NULL,
+            status TEXT NOT NULL DEFAULT 'Pending',
+            admin_notes TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY (department_id) REFERENCES departments (id),
+            FOREIGN KEY (doctor_id) REFERENCES doctors (id)
+        );
+
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_unique_active_booking
+        ON appointments (doctor_id, appointment_date, time_slot)
+        WHERE status NOT IN ('Rejected', 'Cancelled');
         """
     )
 
@@ -582,6 +621,37 @@ def _seed_fees(conn):
     )
 
 
+def _seed_default_admin(conn):
+    """
+    Create an initial administrator account only if the admins table is empty.
+    Credentials can be customized via MEDIGUIDE_ADMIN_USERNAME, MEDIGUIDE_ADMIN_EMAIL,
+    and MEDIGUIDE_ADMIN_PASSWORD environment variables.
+    """
+    existing = conn.execute("SELECT COUNT(*) FROM admins").fetchone()[0]
+    if existing > 0:
+        return
+
+    username = os.environ.get("MEDIGUIDE_ADMIN_USERNAME", "admin").strip() or "admin"
+    email = os.environ.get("MEDIGUIDE_ADMIN_EMAIL", "admin@mediguide-demo.example").strip()
+    full_name = os.environ.get("MEDIGUIDE_ADMIN_FULLNAME", "MediGuide Administrator").strip()
+    env_password = os.environ.get("MEDIGUIDE_ADMIN_PASSWORD")
+    if env_password and len(env_password) >= 6:
+        raw_password = env_password
+    else:
+        # Local demo fallback password stored only as a strong Werkzeug hash
+        raw_password = "Admin@123"
+
+    now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    conn.execute(
+        """
+        INSERT OR IGNORE INTO admins (
+            username, full_name, email, password_hash, role, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?)
+        """,
+        (username, full_name, email, generate_password_hash(raw_password), "Administrator", now_iso),
+    )
+
+
 def init_db():
     """Initialize SQLite database file, schema, and seed fictional demo data."""
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
@@ -592,6 +662,7 @@ def init_db():
         _seed_doctors(conn)
         _seed_facilities(conn)
         _seed_fees(conn)
+        _seed_default_admin(conn)
         conn.commit()
 
 
@@ -648,6 +719,53 @@ def save_inquiry(full_name, email, phone, topic, message):
         )
         conn.commit()
         return cursor.lastrowid
+
+
+def generate_appointment_code(appointment_date_str):
+    """Generate a unique, readable appointment reference ID like APT-20261230-A4F9."""
+    compact_date = appointment_date_str.replace("-", "")
+    suffix = secrets.token_hex(2).upper()
+    return f"APT-{compact_date}-{suffix}"
+
+
+def row_to_appointment(row):
+    """Convert an appointment SQLite Row into a JSON-safe dict."""
+    return dict(row)
+
+
+def row_to_admin(row):
+    """Convert an admin row into a safe dict without ever exposing password_hash."""
+    return {
+        "id": row["id"],
+        "username": row["username"],
+        "full_name": row["full_name"],
+        "email": row["email"],
+        "role": row["role"],
+        "created_at": row["created_at"],
+        "last_login_at": row["last_login_at"],
+    }
+
+
+def upsert_admin_account(username, password, full_name="MediGuide Administrator", email="admin@mediguide-demo.example"):
+    """CLI helper to create or reset an administrator account securely."""
+    now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    pw_hash = generate_password_hash(password)
+    with get_db_connection() as conn:
+        existing = conn.execute("SELECT id FROM admins WHERE LOWER(username) = LOWER(?)", (username,)).fetchone()
+        if existing:
+            conn.execute(
+                "UPDATE admins SET password_hash = ?, full_name = ?, email = ? WHERE id = ?",
+                (pw_hash, full_name, email, existing["id"]),
+            )
+        else:
+            conn.execute(
+                """
+                INSERT INTO admins (username, full_name, email, password_hash, role, created_at)
+                VALUES (?, ?, ?, ?, 'Administrator', ?)
+                """,
+                (username, full_name, email, pw_hash, now_iso),
+            )
+        conn.commit()
 
 
 if __name__ == "__main__":

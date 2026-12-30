@@ -114,6 +114,7 @@ const MediGuide = (() => {
     const titleEl = document.getElementById("deptModalTitle");
     const bodyEl = document.getElementById("deptModalBody");
     const floorLink = document.getElementById("deptModalFloorLink");
+    const bookLink = document.getElementById("deptModalBookLink");
 
     titleEl.textContent = "Loading Department...";
     bodyEl.innerHTML = `<div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>`;
@@ -126,6 +127,9 @@ const MediGuide = (() => {
       titleEl.innerHTML = `<i class="bi ${escapeHTML(dept.icon)} text-primary me-2"></i>${escapeHTML(dept.name)}`;
       if (floorLink) {
         floorLink.href = `/floors?floor=${dept.floor_number}&highlight=${encodeURIComponent(dept.name)}`;
+      }
+      if (bookLink) {
+        bookLink.href = `/appointments?department_id=${dept.id}`;
       }
 
       const servicesHTML = (dept.services || [])
@@ -714,14 +718,19 @@ const MediGuide = (() => {
                   </div>
                 </div>
 
-                <div class="d-flex align-items-center justify-content-between pt-3 mt-3 border-top">
+                <div class="d-flex align-items-center justify-content-between pt-3 mt-3 border-top gap-2">
                   <div>
                     <div class="small text-muted">Sample Fee</div>
                     <div class="fw-800 fs-5" style="color: var(--mg-teal-dark);">${formatINR(doc.consultation_fee)}</div>
                   </div>
-                  <a href="/floors?floor=${doc.floor_number}&highlight=${encodeURIComponent(doc.department_name)}" class="btn btn-mg-outline btn-sm">
-                    <i class="bi bi-map me-1"></i> Locate Room
-                  </a>
+                  <div class="d-flex gap-1">
+                    <a href="/appointments?doctor_id=${doc.id}" class="btn btn-mg-primary btn-sm">
+                      <i class="bi bi-calendar-plus me-1"></i>Book
+                    </a>
+                    <a href="/floors?floor=${doc.floor_number}&highlight=${encodeURIComponent(doc.department_name)}" class="btn btn-mg-outline btn-sm" title="Locate Room">
+                      <i class="bi bi-map"></i>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>`

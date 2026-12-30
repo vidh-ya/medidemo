@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment &amp; Check Status – MediGuide{% endblock %}
+
+{% block content %}
+<section class="mg-page-header no-print">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Appointments</li>
+      </ol>
+    </nav>
+    <h1>Online Appointment Booking</h1>
+    <p>Book a fictional demo OPD appointment by selecting your department, doctor, date, and available time slot — or track an existing booking using your Appointment ID.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="mg-demo-notice d-flex align-items-start gap-2 mb-4 no-print">
+      <i class="bi bi-info-circle-fill fs-5 flex-shrink-0"></i>
+      <div>
+        <strong>Demonstration System:</strong> Appointments submitted here are stored locally in SQLite for this college mini project. Do not enter real personal medical records.
+      </div>
+    </div>
+
+    <!-- Mode Switcher Tabs -->
+    <ul class="nav nav-pills mg-appt-tabs gap-2 mb-4 no-print" id="appointmentTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tab-book-btn" data-bs-toggle="pill" data-bs-target="#tab-book" type="button" role="tab">
+          <i class="bi bi-calendar-plus me-2"></i>Book an Appointment
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-status-btn" data-bs-toggle="pill" data-bs-target="#tab-status" type="button" role="tab">
+          <i class="bi bi-search me-2"></i>Check Appointment Status
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- TAB 1: BOOK APPOINTMENT -->
+      <div class="tab-pane fade show active" id="tab-book" role="tabpanel">
+        <!-- Confirmation Card (hidden until submitted) -->
+        <div id="bookingConfirmationCard" class="mg-card p-4 p-lg-5 mb-4 d-none border-success-subtle" style="border-width: 2px;"></div>
+
+        <div class="row g-4" id="bookingFormSection">
+          <div class="col-lg-8">
+            <div class="mg-card p-4 p-lg-4">
+              <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
+                <h5 class="fw-800 mb-0"><i class="bi bi-journal-medical text-primary me-2"></i>Request an OPD Slot</h5>
+                <span class="badge text-bg-light border text-muted">Duplicate-Slot Protected</span>
+              </div>
+
+              <form id="appointmentForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="apptDepartment" class="form-label small fw-bold">1. Hospital Department *</label>
+                    <select id="apptDepartment" name="department_id" class="form-select shadow-none" required>
+                      <option value="">Loading departments...</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="apptDoctor" class="form-label small fw-bold">2. Available Doctor *</label>
+                    <select id="apptDoctor" name="doctor_id" class="form-select shadow-none" required disabled>
+                      <option value="">Select department first</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="apptDate" class="form-label small fw-bold">3. Appointment Date *</label>
+                    <input type="date" id="apptDate" name="appointment_date" class="form-control shadow-none" required>
+                    <div class="form-text">Bookings open up to 90 days ahead.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold d-block">Selected Time Slot *</label>
+                    <input type="hidden" id="apptTimeSlot" name="time_slot" required>
+                    <div id="selectedSlotBadge" class="p-2 px-3 rounded-3 border bg-light small text-muted">
+                      Choose a doctor &amp; date to view live available slots
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label small fw-bold">4. Choose Available Time Slot *</label>
+                    <div id="timeSlotGrid" class="mg-slot-grid p-3 rounded-3 border bg-light">
+                      <span class="small text-muted">Pick a department, doctor, and date above to load available time slots.</span>
+                    </div>
+                  </div>
+
+                  <div class="col-12 pt-2">
+                    <hr class="my-1">
+                    <h6 class="fw-bold mt-3 mb-0">5. Patient Details</h6>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="patientName" class="form-label small fw-bold">Patient Full Name *</label>
+                    <input type="text" id="patientName" name="patient_name" class="form-control shadow-none" placeholder="e.g. Rohan Sharma" minlength="2" maxlength="80" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="patientMobile" class="form-label small fw-bold">Mobile Number *</label>
+                    <input type="tel" id="patientMobile" name="mobile_number" class="form-control shadow-none" placeholder="+91 98000 00000" required>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="patientEmail" class="form-label small fw-bold">Email Address *</label>
+                    <input type="email" id="patientEmail" name="email" class="form-control shadow-none" placeholder="patient@example.com" required>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="visitReason" class="form-label small fw-bold">Reason for Visit *</label>
+                    <textarea id="visitReason" name="reason" class="form-control shadow-none" rows="3" placeholder="Briefly describe your symptoms or checkup purpose (5–500 characters)..." minlength="5" maxlength="500" required></textarea>
+                  </div>
+
+                  <div class="col-12">
+                    <div id="bookingFormAlert" class="d-none" role="alert"></div>
+                  </div>
+
+                  <div class="col-12 d-flex flex-wrap gap-2">
+                    <button type="submit" id="bookingSubmitBtn" class="btn btn-mg-primary px-4">
+                      <i class="bi bi-check2-circle me-2"></i>Submit Appointment Request
+                    </button>
+                    <button type="reset" id="bookingResetBtn" class="btn btn-mg-outline">
+                      Reset Form
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Summary Card -->
+          <div class="col-lg-4">
+            <div class="mg-card p-4 mg-calc-sticky">
+              <h6 class="fw-800 mb-3"><i class="bi bi-clipboard2-pulse text-primary me-2"></i>Live Booking Summary</h6>
+              <div id="liveBookingSummary" class="small text-muted">
+                <p class="mb-2">Select a department and doctor to preview room location, OPD hours, and sample consultation fee.</p>
+              </div>
+              <hr>
+              <div class="small text-muted">
+                <div class="fw-bold text-dark mb-2">How it works</div>
+                <ol class="ps-3 mb-0 d-grid gap-1">
+                  <li>Pick a free date &amp; time slot.</li>
+                  <li>Submit to receive a unique <code>APT-...</code> ID.</li>
+                  <li>Track approval status anytime under <strong>Check Status</strong>.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CHECK STATUS -->
+      <div class="tab-pane fade" id="tab-status" role="tabpanel">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="mg-card p-4 p-lg-5 mb-4">
+              <h5 class="fw-800 mb-2"><i class="bi bi-ticket-detailed text-primary me-2"></i>Track Your Appointment</h5>
+              <p class="text-muted small mb-3">Enter the unique Appointment ID generated at booking (for example, <code>APT-20261230-A1B2</code>).</p>
+
+              <form id="statusLookupForm" class="d-flex flex-column flex-sm-row gap-2">
+                <input type="text" id="statusCodeInput" class="form-control form-control-lg shadow-none text-uppercase" placeholder="APT-YYYYMMDD-XXXX" required>
+                <button type="submit" id="statusLookupBtn" class="btn btn-mg-teal px-4 text-nowrap">
+                  <i class="bi bi-search me-1"></i>Check Status
+                </button>
+              </form>
+              <div id="statusLookupAlert" class="d-none mt-3" role="alert"></div>
+            </div>
+
+            <div id="statusResultCard" class="d-none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/appointments.js') }}"></script>
+{% endblock %}

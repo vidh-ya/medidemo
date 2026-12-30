@@ -890,3 +890,241 @@ a:hover {
     padding: 1.5rem;
   }
 }
+
+/* ==========================================================================
+   Appointment Booking & Admin Dashboard Styles
+   ========================================================================== */
+
+.mg-appt-tabs .nav-link {
+  background: #FFFFFF;
+  border: 1.5px solid var(--mg-border);
+  color: var(--mg-text-muted);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.6rem 1.35rem;
+  transition: all 0.2s ease;
+}
+
+.mg-appt-tabs .nav-link:hover {
+  border-color: var(--mg-primary);
+  color: var(--mg-primary);
+}
+
+.mg-appt-tabs .nav-link.active {
+  background: linear-gradient(135deg, #0B63CE 0%, #0D9488 100%);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(11, 99, 206, 0.22);
+}
+
+.mg-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 0.55rem;
+}
+
+.mg-slot-btn {
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: var(--mg-text);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.55rem 0.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: center;
+}
+
+.mg-slot-btn:hover:not(:disabled) {
+  border-color: var(--mg-primary);
+  background: var(--mg-primary-soft);
+  color: var(--mg-primary-dark);
+}
+
+.mg-slot-btn.selected {
+  background: var(--mg-primary);
+  border-color: var(--mg-primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(11, 99, 206, 0.25);
+}
+
+.mg-slot-btn:disabled {
+  background: #F1F5F9;
+  border-color: #E2E8F0;
+  color: #94A3B8;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* Appointment Status Badges */
+.mg-appt-pending { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+.mg-appt-approved { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+.mg-appt-rejected { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+.mg-appt-completed { background: #EBF3FC; color: #084B9E; border: 1px solid #BFDBFE; }
+.mg-appt-cancelled { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+
+/* Admin Login Page */
+.mg-admin-login-body {
+  background: linear-gradient(135deg, #EEF5FD 0%, #E6F7F5 100%);
+  min-height: 100vh;
+}
+
+.mg-login-shell {
+  border-radius: 22px;
+  background: #FFFFFF;
+}
+
+.mg-login-side {
+  background: linear-gradient(155deg, #084B9E 0%, #0B63CE 50%, #0D9488 100%);
+}
+
+/* Admin Dashboard Layout */
+.mg-admin-body {
+  background: #F1F5F9;
+  min-height: 100vh;
+}
+
+.mg-admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.mg-admin-sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #0F172A 0%, #0B2545 100%);
+  color: #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 1040;
+  transition: transform 0.25s ease;
+}
+
+.mg-sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.35rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mg-sidebar-nav {
+  padding: 1rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.mg-side-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.68rem 0.9rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #CBD5E1;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-decoration: none;
+}
+
+.mg-side-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.mg-side-link.active {
+  background: linear-gradient(90deg, #0B63CE 0%, #0D9488 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(11, 99, 206, 0.28);
+}
+
+.mg-sidebar-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0.65rem 0.25rem;
+}
+
+.mg-sidebar-footer {
+  padding: 1rem 1.15rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mg-admin-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mg-admin-topbar {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--mg-border);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.mg-kpi-card {
+  background: #FFFFFF;
+  border: 1px solid var(--mg-border);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  box-shadow: var(--mg-shadow-sm);
+}
+
+.mg-kpi-val {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--mg-text);
+  line-height: 1.1;
+}
+
+.mg-kpi-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mg-text-subtle);
+}
+
+.mg-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1035;
+}
+
+@media (max-width: 991.98px) {
+  .mg-admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+  }
+
+  .mg-admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .mg-sidebar-backdrop.show {
+    display: block;
+  }
+}
