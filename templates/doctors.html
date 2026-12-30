@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Doctor Directory – MediGuide{% endblock %}
+
+{% block content %}
+<section class="mg-page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Doctors</li>
+      </ol>
+    </nav>
+    <h1>Doctor Directory &amp; Availability</h1>
+    <p>Search fictional demo specialists by name, specialization, or department and view their OPD days, room locations, status, and sample consultation fees.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="mg-demo-notice mb-4">
+      <i class="bi bi-info-circle-fill me-1"></i>
+      <strong>Fictional Demo Data:</strong> All doctor profiles, qualifications, timings, availability badges, and consultation fees listed below are invented strictly for demonstration in a college mini project.
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="mg-card p-3 p-md-4 mb-4">
+      <div class="row g-3 align-items-center mb-3">
+        <div class="col-lg-6">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0 text-primary"><i class="bi bi-search"></i></span>
+            <input type="text" id="doctorSearchInput" class="form-control border-start-0 shadow-none" placeholder="Search doctor name, specialization, or qualification...">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-2">
+            <label for="doctorDeptFilter" class="small fw-bold text-muted text-nowrap">Department:</label>
+            <select id="doctorDeptFilter" class="form-select shadow-none">
+              <option value="all">All Departments</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="small fw-bold text-muted me-1">Status:</span>
+        <button type="button" class="mg-filter-pill active js-doc-status-btn" data-status="all">All</button>
+        <button type="button" class="mg-filter-pill js-doc-status-btn" data-status="Available Today">Available Today</button>
+        <button type="button" class="mg-filter-pill js-doc-status-btn" data-status="Afternoon OPD">Afternoon OPD</button>
+        <button type="button" class="mg-filter-pill js-doc-status-btn" data-status="Limited Slots">Limited Slots</button>
+        <button type="button" class="mg-filter-pill js-doc-status-btn" data-status="On Call">On Call</button>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <span class="small fw-semibold text-muted" id="doctorResultCount">Loading doctors...</span>
+    </div>
+
+    <div class="row g-4" id="doctorsGrid">
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

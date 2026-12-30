@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Departments Directory – MediGuide{% endblock %}
+
+{% block content %}
+<section class="mg-page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Departments</li>
+      </ol>
+    </nav>
+    <h1>Hospital Department Directory</h1>
+    <p>Browse all 10 clinical departments loaded dynamically from SQLite. Check floor &amp; room numbers, OPD timings, available doctors, and sample demo consultation fees.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <!-- Search & Floor Filter Toolbar -->
+    <div class="mg-card p-3 p-md-4 mb-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-lg-5">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0 text-primary"><i class="bi bi-search"></i></span>
+            <input type="text" id="deptSearchInput" class="form-control border-start-0 border-end-0 shadow-none" placeholder="Search by name, doctor, service, or room...">
+            <button type="button" id="deptClearSearch" class="btn btn-outline-secondary border-start-0" title="Clear search">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+            <button type="button" class="mg-filter-pill active js-dept-floor-btn" data-floor="all">All Floors</button>
+            <button type="button" class="mg-filter-pill js-dept-floor-btn" data-floor="1">First Floor (3)</button>
+            <button type="button" class="mg-filter-pill js-dept-floor-btn" data-floor="2">Second Floor (4)</button>
+            <button type="button" class="mg-filter-pill js-dept-floor-btn" data-floor="3">Third Floor (3)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <span class="small fw-semibold text-muted" id="deptResultCount">Loading departments...</span>
+      <span class="small text-muted"><i class="bi bi-info-circle me-1"></i>Fees shown are fictional demo amounts (INR)</span>
+    </div>
+
+    <div class="row g-4" id="departmentsGrid">
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

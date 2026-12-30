@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="MediGuide Logo">
+  <defs>
+    <linearGradient id="mgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B63CE"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#mgGrad)"/>
+  <path d="M24 11c-2.2 0-4 1.8-4 4v5h-5c-2.2 0-4 1.8-4 4s1.8 4 4 4h5v5c0 2.2 1.8 4 4 4s4-1.8 4-4v-5h5c2.2 0 4-1.8 4-4s-1.8-4-4-4h-5v-5c0-2.2-1.8-4-4-4z" fill="#FFFFFF"/>
+  <circle cx="35.5" cy="12.5" r="3" fill="#5EEAD4"/>
+</svg>

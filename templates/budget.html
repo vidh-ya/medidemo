@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Budget &amp; Sample Fees – MediGuide{% endblock %}
+
+{% block content %}
+<section class="mg-page-header no-print">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Budget &amp; Fees</li>
+      </ol>
+    </nav>
+    <h1>Budget &amp; Sample Fee Estimator</h1>
+    <p>Transparent fictional demonstration pricing for consultations, blood tests, X-Ray, ECG, physiotherapy, and scans — with an interactive cost calculator.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <!-- Clear Fictional Pricing Banner -->
+    <div class="mg-demo-notice d-flex align-items-start gap-2 mb-4">
+      <i class="bi bi-exclamation-triangle-fill fs-5 mt-0 flex-shrink-0"></i>
+      <div>
+        <strong>Important Notice – Fictional Demonstration Prices:</strong>
+        All costs shown on this page (in INR <code>₹</code>) are <strong>completely fictional sample estimates</strong> created for an academic college mini project. They do not represent real hospital tariffs, insurance coverage, or medical advice.
+      </div>
+    </div>
+
+    <!-- Quick Preset Bundles -->
+    <div class="mg-card p-3 p-md-4 mb-4 no-print">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <span class="fw-bold small text-uppercase text-muted" style="letter-spacing:0.06em;">
+          <i class="bi bi-lightning-charge-fill text-warning me-1"></i>Quick Demo Visit Presets
+        </span>
+        <span class="small text-muted">Loads sample items into the calculator instantly</span>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-mg-outline btn-sm js-calc-preset" data-items="General Consultation,Blood Tests">
+          <i class="bi bi-clipboard2-check me-1"></i>Basic Checkup (Consult + CBC)
+        </button>
+        <button type="button" class="btn btn-mg-outline btn-sm js-calc-preset" data-items="Specialist Consultation,ECG,Lipid Profile">
+          <i class="bi bi-heart-pulse me-1"></i>Heart Screening (Specialist + ECG + Lipid)
+        </button>
+        <button type="button" class="btn btn-mg-outline btn-sm js-calc-preset" data-items="Specialist Consultation,X-Ray,Physiotherapy">
+          <i class="bi bi-bandaid me-1"></i>Bone &amp; Rehab (Consult + X-Ray + Physio)
+        </button>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Left: Transparent Price List -->
+      <div class="col-lg-8">
+        <div class="mg-card overflow-hidden">
+          <div class="p-3 p-md-4 border-bottom bg-white">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <h5 class="fw-800 mb-0">Sample Service Price List <span class="badge text-bg-warning fw-semibold ms-1" style="font-size:0.7rem;">DEMO</span></h5>
+              <span class="small text-muted">Loaded from SQLite via <code>/api/fees</code></span>
+            </div>
+            <div class="d-flex flex-wrap gap-2 no-print">
+              <button type="button" class="mg-filter-pill active js-fee-cat-btn" data-category="all">All</button>
+              <button type="button" class="mg-filter-pill js-fee-cat-btn" data-category="Consultations">Consultations</button>
+              <button type="button" class="mg-filter-pill js-fee-cat-btn" data-category="Blood Tests">Blood Tests</button>
+              <button type="button" class="mg-filter-pill js-fee-cat-btn" data-category="Imaging & Scans">Imaging &amp; Scans</button>
+              <button type="button" class="mg-filter-pill js-fee-cat-btn" data-category="Cardiac & Diagnostics">ECG &amp; Cardiac</button>
+              <button type="button" class="mg-filter-pill js-fee-cat-btn" data-category="Therapy & Rehab">Physiotherapy</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                  <th class="ps-4">Service &amp; Location</th>
+                  <th>Demo Fee</th>
+                  <th class="d-none d-md-table-cell">Preparation Note</th>
+                  <th class="text-end pe-4 no-print">Calculator</th>
+                </tr>
+              </thead>
+              <tbody id="feesTableBody">
+                <tr>
+                  <td colspan="4" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Budget Calculator -->
+      <div class="col-lg-4">
+        <div class="mg-card p-4 mg-calc-sticky">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h5 class="fw-800 mb-0"><i class="bi bi-calculator text-primary me-2"></i>Cost Breakdown</h5>
+            <span class="badge rounded-pill text-bg-light border text-dark" id="calcItemCount">0 items</span>
+          </div>
+
+          <div id="calcBreakdownItems" class="mb-3" style="max-height: 280px; overflow-y: auto;"></div>
+
+          <div class="mb-3">
+            <label for="calcBufferSelect" class="form-label small fw-semibold text-muted mb-1">
+              Optional Medicines / Misc. Buffer
+            </label>
+            <select id="calcBufferSelect" class="form-select form-select-sm shadow-none">
+              <option value="0">0% – Exact listed demo fees only</option>
+              <option value="10">10% – Light medicine / supplies buffer</option>
+              <option value="20">20% – Extra contingency buffer</option>
+            </select>
+          </div>
+
+          <div class="border-top pt-3 mb-3 small">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="text-muted">Subtotal</span>
+              <span class="fw-bold" id="calcSubtotal">₹0</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-muted" id="calcBufferLabel">Misc. Buffer (0%)</span>
+              <span class="fw-semibold" id="calcBufferAmount">₹0</span>
+            </div>
+          </div>
+
+          <div class="mg-total-panel mb-3">
+            <div class="small opacity-85">Estimated Demo Total</div>
+            <div class="display-6 fw-800 lh-1 my-1" id="calcGrandTotal">₹0</div>
+            <div class="small opacity-75">Fictional sample estimate · INR</div>
+          </div>
+
+          <div class="d-flex gap-2 no-print">
+            <button type="button" id="calcPrintBtn" class="btn btn-mg-primary btn-sm flex-grow-1">
+              <i class="bi bi-printer me-1"></i> Print Estimate
+            </button>
+            <button type="button" id="calcClearBtn" class="btn btn-mg-outline btn-sm">
+              <i class="bi bi-trash"></i> Clear
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

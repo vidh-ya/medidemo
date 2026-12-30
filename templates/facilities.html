@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Hospital Facilities – MediGuide{% endblock %}
+
+{% block content %}
+<section class="mg-page-header">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <nav aria-label="breadcrumb" class="mb-2">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Facilities</li>
+          </ol>
+        </nav>
+        <h1>Patient &amp; Visitor Facilities</h1>
+        <p>From 24×7 emergency care, pharmacy, and fourth-floor imaging suites to wheelchair access, parking, ambulance dispatch, cafeteria, and comfortable waiting lounges.</p>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <img
+          src="{{ url_for('static', filename='images/hospital-facilities.jpg') }}"
+          alt="Modern hospital diagnostics and laboratory corridor"
+          class="mg-facilities-hero-img"
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <!-- Filter Bar -->
+    <div class="mg-card p-3 p-md-4 mb-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-lg-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0 text-primary"><i class="bi bi-search"></i></span>
+            <input type="text" id="facilitySearchInput" class="form-control border-start-0 shadow-none" placeholder="Search facilities (e.g. Parking, MRI)...">
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+            <button type="button" class="mg-filter-pill active js-fac-cat-btn" data-category="all">All</button>
+            <button type="button" class="mg-filter-pill js-fac-cat-btn" data-category="Clinical & Urgent Care">Emergency &amp; Ambulance</button>
+            <button type="button" class="mg-filter-pill js-fac-cat-btn" data-category="Diagnostics">Lab &amp; Scanning</button>
+            <button type="button" class="mg-filter-pill js-fac-cat-btn" data-category="Medicines & Supplies">Pharmacy</button>
+            <button type="button" class="mg-filter-pill js-fac-cat-btn" data-category="Accessibility & Comfort">Accessibility &amp; Lounge</button>
+            <button type="button" class="mg-filter-pill js-fac-cat-btn" data-category="Visitor Convenience">Parking &amp; Cafeteria</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4" id="facilitiesGrid">
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

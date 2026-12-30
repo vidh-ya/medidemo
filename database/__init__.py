@@ -1,0 +1,1 @@
+"""MediGuide SQLite database package."""

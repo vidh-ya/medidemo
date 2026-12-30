@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MediGuide – Smart Hospital Information &amp; Navigation System{% endblock %}</title>
+  <meta name="description" content="MediGuide helps patients and visitors find hospital departments, floor locations, doctors, sample consultation fees, and facilities. Fictional demonstration project.">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="{{ active_page|default('home') }}">
+
+  <!-- Subtle Academic Demo Notice Bar -->
+  <div class="mg-demo-bar">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <span><i class="bi bi-info-circle me-1"></i><strong>Demo Mini Project:</strong> All doctors, fees, timings &amp; contact details shown on MediGuide are fictional sample data.</span>
+      <span class="d-none d-md-inline"><i class="bi bi-shield-check me-1"></i>Smart Hospital Navigation</span>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg sticky-top mg-navbar" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand mg-brand" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="MediGuide logo">
+        <span>
+          MediGuide
+          <span class="mg-brand-sub">Hospital Navigator</span>
+        </span>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="{{ url_for('index') }}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if active_page == 'departments' %}active{% endif %}" href="{{ url_for('departments_page') }}">Departments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if active_page == 'floors' %}active{% endif %}" href="{{ url_for('floors_page') }}">Floor Map</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if active_page == 'doctors' %}active{% endif %}" href="{{ url_for('doctors_page') }}">Doctors</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if active_page == 'budget' %}active{% endif %}" href="{{ url_for('budget_page') }}">Budget &amp; Fees</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if active_page == 'facilities' %}active{% endif %}" href="{{ url_for('facilities_page') }}">Facilities</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if active_page == 'contact' %}active{% endif %}" href="{{ url_for('contact_page') }}">Contact</a>
+          </li>
+        </ul>
+
+        <a href="{{ url_for('contact_page') }}#emergency" class="mg-emergency-pill">
+          <i class="bi bi-telephone-fill"></i>
+          <span>24×7 Emergency</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  {% if page_notice %}
+    <div class="container mt-3">
+      <div class="alert alert-warning border-0 shadow-sm alert-dismissible fade show" role="alert">
+        <i class="bi bi-info-circle-fill me-2"></i>{{ page_notice }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Shared Department Details Modal -->
+  <div class="modal fade" id="deptDetailModal" tabindex="-1" aria-labelledby="deptModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header border-bottom px-4 py-3">
+          <h5 class="modal-title fw-800" id="deptModalTitle">Department Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="deptModalBody"></div>
+        <div class="modal-footer border-top px-4 py-3">
+          <a href="{{ url_for('floors_page') }}" id="deptModalFloorLink" class="btn btn-mg-teal btn-sm">
+            <i class="bi bi-map me-1"></i> Open on Floor Map
+          </a>
+          <a href="{{ url_for('budget_page') }}" class="btn btn-mg-outline btn-sm">
+            <i class="bi bi-calculator me-1"></i> Estimate Fees
+          </a>
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mg-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="MediGuide" width="38" height="38">
+            <span class="fs-5 fw-800 text-white">MediGuide</span>
+          </div>
+          <p class="small text-secondary mb-3">
+            Smart Hospital Information &amp; Navigation System built with HTML5, Bootstrap 5, JavaScript, Flask, and SQLite for clear patient wayfinding.
+          </p>
+          <div class="p-2 px-3 rounded-3 small" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">
+            <i class="bi bi-exclamation-circle text-warning me-1"></i>
+            Fictional demonstration data only — not a real hospital or medical pricing source.
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6>Navigate</h6>
+          <ul class="list-unstyled d-grid gap-2 mb-0">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('departments_page') }}">Departments</a></li>
+            <li><a href="{{ url_for('floors_page') }}">Floor Map</a></li>
+            <li><a href="{{ url_for('doctors_page') }}">Doctors</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6>Patient Info</h6>
+          <ul class="list-unstyled d-grid gap-2 mb-0">
+            <li><a href="{{ url_for('budget_page') }}">Budget &amp; Fees</a></li>
+            <li><a href="{{ url_for('facilities_page') }}">Facilities</a></li>
+            <li><a href="{{ url_for('contact_page') }}">Contact &amp; Hours</a></li>
+            <li><a href="{{ url_for('contact_page') }}#emergency">Emergency Info</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <h6>Demo Hospital Help Desk</h6>
+          <ul class="list-unstyled small d-grid gap-2 mb-0">
+            <li><i class="bi bi-geo-alt text-info me-2"></i>{{ hospital.address }}</li>
+            <li><i class="bi bi-telephone text-info me-2"></i>Reception: {{ hospital.phone }} (Demo)</li>
+            <li><i class="bi bi-heart-pulse text-danger me-2"></i>Emergency: {{ hospital.emergency_phone }} (Demo 24×7)</li>
+            <li><i class="bi bi-envelope text-info me-2"></i>{{ hospital.email }}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mg-footer-bottom d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <span>&copy; 2026 MediGuide Demo Project · College Mini Project</span>
+        <span>Powered by Python Flask &amp; SQLite · REST API Driven</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- MediGuide Application JS -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Contact &amp; Emergency – MediGuide{% endblock %}
+
+{% block content %}
+<section class="mg-page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Contact</li>
+      </ol>
+    </nav>
+    <h1>Contact &amp; Emergency Information</h1>
+    <p>Fictional hospital contact details, OPD and diagnostic working hours, campus entry directions, and a working demo inquiry form backed by Flask &amp; SQLite.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <!-- Emergency Banner Card -->
+    <div id="emergency" class="mg-emergency-banner mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge bg-white text-danger fw-bold px-3 py-2 mb-3">
+            <i class="bi bi-heart-pulse-fill me-1"></i> 24 × 7 Emergency Unit (Demo)
+          </span>
+          <h2 class="fw-800 mb-2">Emergency &amp; Ambulance Desk</h2>
+          <p class="mb-0 opacity-90">
+            Located on <strong>Ground Floor · Room G-02 (East Bay)</strong> with step-free ambulance entry via <strong>Gate 2</strong>.
+          </p>
+        </div>
+        <div class="col-lg-5">
+          <div class="bg-white text-dark rounded-4 p-3 p-md-4 shadow">
+            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+              <span class="small text-muted fw-semibold">Emergency Line (Demo)</span>
+              <span class="fw-800 text-danger">{{ hospital.emergency_phone }}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="small text-muted fw-semibold">Ambulance Dispatch</span>
+              <span class="fw-800 text-dark small">{{ hospital.ambulance_phone }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Left: Fictional Contact Details & Hours -->
+      <div class="col-lg-5">
+        <div class="mg-card p-4 mb-4">
+          <h5 class="fw-800 mb-3"><i class="bi bi-hospital text-primary me-2"></i>Hospital Details (Fictional)</h5>
+
+          <div class="d-flex gap-3 mb-3">
+            <div class="mg-icon-box mg-icon-blue" style="width:42px; height:42px; font-size:1.1rem;"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <div class="small text-muted fw-semibold">Address</div>
+              <div class="fw-semibold small">{{ hospital.address }}</div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3 mb-3">
+            <div class="mg-icon-box mg-icon-teal" style="width:42px; height:42px; font-size:1.1rem;"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <div class="small text-muted fw-semibold">Reception Phone (Demo)</div>
+              <div class="fw-semibold">{{ hospital.phone }}</div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3">
+            <div class="mg-icon-box mg-icon-blue" style="width:42px; height:42px; font-size:1.1rem;"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <div class="small text-muted fw-semibold">Email (Demo)</div>
+              <div class="fw-semibold small">{{ hospital.email }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mg-card p-4">
+          <h5 class="fw-800 mb-3"><i class="bi bi-clock-history text-primary me-2"></i>Working Hours</h5>
+          <ul class="list-unstyled small mb-0 d-grid gap-3">
+            <li class="d-flex justify-content-between gap-3 pb-2 border-bottom">
+              <span class="fw-bold">Outpatient (OPD)</span>
+              <span class="text-muted text-end">{{ hospital.opd_hours }}</span>
+            </li>
+            <li class="d-flex justify-content-between gap-3 pb-2 border-bottom">
+              <span class="fw-bold text-danger">Emergency Unit</span>
+              <span class="text-muted text-end">{{ hospital.emergency_hours }}</span>
+            </li>
+            <li class="d-flex justify-content-between gap-3 pb-2 border-bottom">
+              <span class="fw-bold">Lab &amp; Sample Desk</span>
+              <span class="text-muted text-end">{{ hospital.lab_hours }}</span>
+            </li>
+            <li class="d-flex justify-content-between gap-3">
+              <span class="fw-bold">Pharmacy</span>
+              <span class="text-muted text-end">{{ hospital.pharmacy_hours }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right: Working Demo Inquiry Form + Arrival Map -->
+      <div class="col-lg-7">
+        <div class="mg-card p-4 mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h5 class="fw-800 mb-0"><i class="bi bi-chat-square-text text-primary me-2"></i>Send a Demo Inquiry</h5>
+            <span class="badge text-bg-light border text-muted">Stored in SQLite</span>
+          </div>
+          <p class="small text-muted mb-3">
+            Use this form to test full-stack form validation and SQLite persistence. Do not enter real personal medical information.
+          </p>
+
+          <form id="contactDemoForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="full_name" class="form-label small fw-bold">Full Name *</label>
+                <input type="text" id="full_name" name="full_name" class="form-control" placeholder="e.g. Aisha Rao" required minlength="2" maxlength="80">
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label small fw-bold">Email Address *</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required>
+              </div>
+              <div class="col-md-6">
+                <label for="phone" class="form-label small fw-bold">Phone (Optional)</label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 98000 00000">
+              </div>
+              <div class="col-md-6">
+                <label for="topic" class="form-label small fw-bold">Topic</label>
+                <select id="topic" name="topic" class="form-select">
+                  <option>General Inquiry</option>
+                  <option>Department Location</option>
+                  <option>Doctor Availability</option>
+                  <option>Fee Estimate Question</option>
+                  <option>Accessibility &amp; Parking</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="message" class="form-label small fw-bold">Message *</label>
+                <textarea id="message" name="message" class="form-control" rows="3" placeholder="Write your demo question (at least 10 characters)..." required minlength="10" maxlength="1000"></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" id="contactSubmitBtn" class="btn btn-mg-primary px-4">
+                  <i class="bi bi-send me-2"></i>Send Demo Inquiry
+                </button>
+              </div>
+            </div>
+            <div id="contactFormAlert" class="d-none" role="alert"></div>
+          </form>
+        </div>
+
+        <div class="mg-card p-4">
+          <h6 class="fw-800 mb-3"><i class="bi bi-signpost-2 text-primary me-2"></i>Stylized Campus Entry Guide (Fictional)</h6>
+          <img
+            src="{{ url_for('static', filename='images/campus-map.svg') }}"
+            alt="Stylized fictional campus arrival map showing Gate 1 Reception, Gate 2 Ambulance bay, and Parking"
+            class="img-fluid rounded-3 border w-100"
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+{% block title %}MediGuide – Find Departments, Floors, Doctors &amp; Fees{% endblock %}
+
+{% block content %}
+<!-- Hero Welcome Banner -->
+<section class="mg-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="mg-hero-eyebrow">
+          <i class="bi bi-compass-fill"></i>
+          <span>Smart Hospital Information &amp; Navigation</span>
+        </div>
+        <h1>Find the right care, <span>floor, and doctor</span> in seconds.</h1>
+        <p class="mg-hero-lead">
+          Welcome to <strong>MediGuide</strong>. Explore hospital departments, locate exact floor &amp; room numbers, check doctor schedules, view facilities, and estimate demo visit costs before you arrive.
+        </p>
+
+        <!-- Live Department Search -->
+        <div class="mg-hero-search-wrap mb-3">
+          <form id="heroSearchForm" class="mg-search-bar" autocomplete="off">
+            <i class="bi bi-search text-primary fs-5"></i>
+            <input
+              type="text"
+              id="heroSearchInput"
+              name="q"
+              placeholder="Search department, room, or doctor (e.g. Cardiology, 204)..."
+              aria-label="Search hospital departments"
+            >
+            <button type="submit" class="btn btn-mg-primary px-3 py-2">Search</button>
+          </form>
+          <div id="heroSearchResults" class="mg-search-results-dropdown" role="listbox" aria-label="Department search results"></div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="small text-muted fw-semibold me-1">Popular:</span>
+          <button type="button" class="mg-chip-btn js-hero-chip" data-query="Cardiology">Cardiology</button>
+          <button type="button" class="mg-chip-btn js-hero-chip" data-query="Orthopaedics">Orthopaedics</button>
+          <button type="button" class="mg-chip-btn js-hero-chip" data-query="Paediatrics">Paediatrics</button>
+          <button type="button" class="mg-chip-btn js-hero-chip" data-query="Dental">Dental</button>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="mg-hero-media">
+          <img
+            src="{{ url_for('static', filename='images/hero-hospital.jpg') }}"
+            alt="Bright modern hospital reception atrium at MediGuide"
+          >
+          <div class="mg-hero-floating-card">
+            <div class="d-flex align-items-center gap-3">
+              <div class="mg-icon-box mg-icon-teal">
+                <i class="bi bi-signpost-split-fill"></i>
+              </div>
+              <div>
+                <div class="fw-bold">Need Directions Inside?</div>
+                <div class="small text-muted">Browse Floors G to 4 interactively</div>
+              </div>
+            </div>
+            <a href="{{ url_for('floors_page') }}" class="btn btn-mg-teal btn-sm text-nowrap">
+              Open Floor Map <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Live Hospital Highlights Strip -->
+<section class="py-4">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-lg-3">
+        <div class="mg-stat-card">
+          <div class="mg-icon-box mg-icon-blue"><i class="bi bi-hospital"></i></div>
+          <div>
+            <div class="mg-stat-value" id="statDepartments">10</div>
+            <div class="mg-stat-label">Departments</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="mg-stat-card">
+          <div class="mg-icon-box mg-icon-teal"><i class="bi bi-layers-fill"></i></div>
+          <div>
+            <div class="mg-stat-value" id="statFloors">5</div>
+            <div class="mg-stat-label">Hospital Floors (G–4)</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="mg-stat-card">
+          <div class="mg-icon-box mg-icon-blue"><i class="bi bi-person-badge-fill"></i></div>
+          <div>
+            <div class="mg-stat-value" id="statDoctors">15</div>
+            <div class="mg-stat-label">Demo Specialists</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="mg-stat-card">
+          <div class="mg-icon-box mg-icon-red"><i class="bi bi-heart-pulse-fill"></i></div>
+          <div>
+            <div class="mg-stat-value">24×7</div>
+            <div class="mg-stat-label">Emergency &amp; Pharmacy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Access Cards -->
+<section class="py-5">
+  <div class="container">
+    <div class="mb-4">
+      <div class="mg-section-eyebrow">Patient Quick Access</div>
+      <h2 class="mg-section-title">Everything You Need for a Smooth Visit</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('departments_page') }}" class="text-decoration-none text-reset">
+          <div class="mg-card mg-card-hover p-4 h-100">
+            <div class="mg-icon-box mg-icon-blue mb-3"><i class="bi bi-building-add"></i></div>
+            <h5 class="fw-bold mb-2">Department Directory</h5>
+            <p class="text-muted small mb-3">View all 10 clinical departments with room numbers, OPD timings, available doctors, and sample fees.</p>
+            <span class="fw-bold small text-primary">Explore Departments <i class="bi bi-arrow-right ms-1"></i></span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('floors_page') }}" class="text-decoration-none text-reset">
+          <div class="mg-card mg-card-hover p-4 h-100">
+            <div class="mg-icon-box mg-icon-teal mb-3"><i class="bi bi-map-fill"></i></div>
+            <h5 class="fw-bold mb-2">Interactive Floor Map</h5>
+            <p class="text-muted small mb-3">Click Ground to Fourth Floor to instantly see where Reception, OPDs, Lab, X-Ray, CT, and MRI are located.</p>
+            <span class="fw-bold small" style="color:var(--mg-teal-dark);">Browse Floors G–4 <i class="bi bi-arrow-right ms-1"></i></span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('doctors_page') }}" class="text-decoration-none text-reset">
+          <div class="mg-card mg-card-hover p-4 h-100">
+            <div class="mg-icon-box mg-icon-blue mb-3"><i class="bi bi-people-fill"></i></div>
+            <h5 class="fw-bold mb-2">Doctor Directory</h5>
+            <p class="text-muted small mb-3">Search fictional demo doctors by name, specialization, department, available days, and OPD status.</p>
+            <span class="fw-bold small text-primary">Find a Doctor <i class="bi bi-arrow-right ms-1"></i></span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('budget_page') }}" class="text-decoration-none text-reset">
+          <div class="mg-card mg-card-hover p-4 h-100">
+            <div class="mg-icon-box mg-icon-teal mb-3"><i class="bi bi-calculator-fill"></i></div>
+            <h5 class="fw-bold mb-2">Budget &amp; Fee Calculator</h5>
+            <p class="text-muted small mb-3">Check transparent demo sample prices for consultations, blood tests, X-Ray, ECG, and physiotherapy.</p>
+            <span class="fw-bold small" style="color:var(--mg-teal-dark);">Estimate Visit Cost <i class="bi bi-arrow-right ms-1"></i></span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('facilities_page') }}" class="text-decoration-none text-reset">
+          <div class="mg-card mg-card-hover p-4 h-100">
+            <div class="mg-icon-box mg-icon-blue mb-3"><i class="bi bi-shield-plus"></i></div>
+            <h5 class="fw-bold mb-2">Hospital Facilities</h5>
+            <p class="text-muted small mb-3">Locate Emergency, Pharmacy, Laboratory, parking, wheelchair assistance, cafeteria, and lounges.</p>
+            <span class="fw-bold small text-primary">View Facilities <i class="bi bi-arrow-right ms-1"></i></span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('contact_page') }}" class="text-decoration-none text-reset">
+          <div class="mg-card mg-card-hover p-4 h-100">
+            <div class="mg-icon-box mg-icon-red mb-3"><i class="bi bi-telephone-inbound-fill"></i></div>
+            <h5 class="fw-bold mb-2">Contact &amp; Emergency</h5>
+            <p class="text-muted small mb-3">Reach the demo help desk, review working hours, campus gate map, and 24×7 emergency details.</p>
+            <span class="fw-bold small text-danger">View Contact Info <i class="bi bi-arrow-right ms-1"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Floor-at-a-Glance Guide -->
+<section class="py-5 bg-white border-top border-bottom">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="mg-section-eyebrow">Quick Wayfinding</div>
+        <h2 class="mg-section-title mb-3">Know Your Floor Before You Step In</h2>
+        <p class="text-muted mb-4">
+          MediGuide organizes essential services on the Ground Floor, specialty outpatient clinics on Floors 1–3, and all diagnostic scanning on the Fourth Floor so visitors move effortlessly.
+        </p>
+        <a href="{{ url_for('floors_page') }}" class="btn btn-mg-primary">
+          <i class="bi bi-layers me-2"></i> Open Full Interactive Floor Guide
+        </a>
+      </div>
+      <div class="col-lg-7">
+        <div class="d-grid gap-2">
+          <a href="{{ url_for('floors_page', floor=4) }}" class="mg-mini-floor-row">
+            <span class="mg-floor-code">4</span>
+            <div class="flex-grow-1">
+              <div class="fw-bold">Fourth Floor — Diagnostics</div>
+              <div class="small text-muted">Laboratory · X-Ray · CT Scan · MRI</div>
+            </div>
+            <i class="bi bi-chevron-right text-muted"></i>
+          </a>
+          <a href="{{ url_for('floors_page', floor=3) }}" class="mg-mini-floor-row">
+            <span class="mg-floor-code">3</span>
+            <div class="flex-grow-1">
+              <div class="fw-bold">Third Floor — Family Care</div>
+              <div class="small text-muted">Paediatrics · Gynaecology · Dental</div>
+            </div>
+            <i class="bi bi-chevron-right text-muted"></i>
+          </a>
+          <a href="{{ url_for('floors_page', floor=2) }}" class="mg-mini-floor-row">
+            <span class="mg-floor-code">2</span>
+            <div class="flex-grow-1">
+              <div class="fw-bold">Second Floor — Specialty Clinics</div>
+              <div class="small text-muted">Neurology · Orthopaedics · ENT · Ophthalmology</div>
+            </div>
+            <i class="bi bi-chevron-right text-muted"></i>
+          </a>
+          <a href="{{ url_for('floors_page', floor=1) }}" class="mg-mini-floor-row">
+            <span class="mg-floor-code">1</span>
+            <div class="flex-grow-1">
+              <div class="fw-bold">First Floor — Core Care</div>
+              <div class="small text-muted">General Medicine · Cardiology · Dermatology</div>
+            </div>
+            <i class="bi bi-chevron-right text-muted"></i>
+          </a>
+          <a href="{{ url_for('floors_page', floor=0) }}" class="mg-mini-floor-row">
+            <span class="mg-floor-code" style="background:var(--mg-teal-soft); color:var(--mg-teal-dark);">G</span>
+            <div class="flex-grow-1">
+              <div class="fw-bold">Ground Floor — Essentials &amp; Emergency</div>
+              <div class="small text-muted">Reception · Emergency · Pharmacy · Billing</div>
+            </div>
+            <i class="bi bi-chevron-right text-muted"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dynamic Featured Departments Preview -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+      <div>
+        <div class="mg-section-eyebrow">Live From Database</div>
+        <h2 class="mg-section-title mb-0">Featured Departments</h2>
+      </div>
+      <a href="{{ url_for('departments_page') }}" class="btn btn-mg-outline btn-sm">
+        View All 10 Departments <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+
+    <div class="row g-4" id="homeFeaturedDepartments">
+      <div class="col-12 text-center py-4">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Emergency Contact Section -->
+<section class="py-3">
+  <div class="container">
+    <div class="mg-emergency-banner">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background:rgba(255,255,255,0.18); font-size:0.82rem; font-weight:700;">
+            <i class="bi bi-broadcast"></i> 24 × 7 Emergency Assistance (Fictional Demo)
+          </div>
+          <h2 class="fw-800 mb-2">Need Urgent Medical Direction?</h2>
+          <p class="mb-0 opacity-90">
+            Proceed directly to <strong>Ground Floor · Room G-02 (East Bay via Gate 2 Ambulance Entrance)</strong>. Demo Emergency Desk: <strong>{{ hospital.emergency_phone }}</strong> · Ambulance: <strong>{{ hospital.ambulance_phone }}</strong>.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="{{ url_for('contact_page') }}#emergency" class="btn btn-light btn-lg fw-bold text-danger px-4">
+            <i class="bi bi-telephone-fill me-2"></i>Emergency Details
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
